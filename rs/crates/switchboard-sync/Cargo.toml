@@ -1,0 +1,13 @@
+[package]
+name = "switchboard-sync"
+description = "The sync's pure decisions: merged and deduplicated servers, the Codex TOML block, the Antigravity JSON, the marker replacement, the duplicate-key check."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+switchboard-js.workspace = true

@@ -1,0 +1,25 @@
+{
+  "note": "Data of `switchboard sync` (rs/crates/switchboard-sync-io): every path it touches under the home folder and every line it prints. The texts are the Node script's, byte for byte (its users and its tests read them). Paths with '/' are joined as written; lists are joined by the OS (node's path.join).",
+  "mark_start": "# MCP_SYNC_START — généré par sync-mcps.js, NE PAS ÉDITER",
+  "mark_end": "# MCP_SYNC_END",
+  "sources": [".mcp.json", ".claude.json"],
+  "codex_config": ".codex/config.toml",
+  "antigravity_config": [".gemini", "config", "mcp_config.json"],
+  "commands": ".claude/commands",
+  "codex_skills": ".agents/skills",
+  "antigravity_skills": [".gemini", "antigravity-cli", "skills"],
+  "skill_file": "SKILL.md",
+  "rules": ".claude/CLAUDE.md",
+  "rules_copies": ["AGENTS.md", ".codex/AGENTS.md"],
+  "rules_from": ".claude/",
+  "rules_to": ".Codex/",
+  "texts": {
+    "duplicate": "[sync-mcps] doublon ignoré : {name} (alias de {alias})\n",
+    "duplicate_keys": "[sync-mcps] 🚨 CLÉS DUPLIQUÉES dans {file} : {keys} — Codex REFUSERA de démarrer. Retirer l'entrée MANUELLE (le bloc sync est la source).",
+    "servers_synced": "OK — {count} MCP servers synchronisés vers {file}",
+    "skills_synced": "OK — {count} skills synchronisés vers {dir}",
+    "rules_synced": "OK — CLAUDE.md synchronisé vers AGENTS.md (et .codex/AGENTS.md)",
+    "then_failed": "[sync-mcps] 🚨 doctrine des sous-agents NON régénérée : ",
+    "fatal": "[sync-mcps] Erreur fatale : {message}"
+  }
+}

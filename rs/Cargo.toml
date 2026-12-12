@@ -1,0 +1,25 @@
+# mcp-switchboard in Rust: the MCP configuration sync (`switchboard sync`) as one small binary, with the Node
+# script it replaces kept as the oracle every differential test runs against. Many small crates: the
+# JavaScript semantics, the pure decisions, the I/O shell, and a binary that only assembles.
+# WARNING: ZERO external crates (a public repository: nothing to audit but this code).
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.99"
+
+[workspace.dependencies]
+switchboard-js = { path = "crates/switchboard-js" }
+switchboard-sync = { path = "crates/switchboard-sync" }
+switchboard-sync-io = { path = "crates/switchboard-sync-io" }
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Started at every session start of every harness: the release binary is what gets wired.
+[profile.release]
+panic = "unwind"

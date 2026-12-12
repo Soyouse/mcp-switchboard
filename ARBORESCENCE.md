@@ -26,6 +26,7 @@ Une ligne par fichier de code. `tests/gates.test.js` rougit si un fichier de `sr
 - `tools/fuite-pure.js` : décision pure du juge anti-fuite (motifs génériques, exceptions admises, liste personnelle).
 - `tools/fuite-gate.mjs` : juge anti-fuite sur les fichiers suivis et indexés, et sur un message de commit (`--message`).
 - `tools/ci-clean-clone.mjs` : rejoue `npm run ci` sur un clone vierge (worktree détaché, `npm ci` dedans).
+- `tools/build-linux.sh` : lanceur forge du binaire Linux (`forge --conf forge-linux.conf build --release -q`), cible en mémoire, copie vers `release/switchboard`.
 
 ## Hooks git (activés par `npm install`, script `prepare`)
 - `.githooks/pre-commit` : juge anti-fuite sur les fichiers.
@@ -40,6 +41,15 @@ Une ligne par fichier de code. `tests/gates.test.js` rougit si un fichier de `sr
 - `tests/souvenir-config-pure.test.js` : souvenir, config, chemins, service.
 - `tests/fuite-pure.test.js` : décision du juge anti-fuite.
 - `tests/gates.test.js` : juges du dépôt (fuite, CI = une commande locale, arborescence, hooks, sources non instrumentées).
+
+## Côté Rust (`rs/`, compilé par `forge`, binaire `release/switchboard`)
+`switchboard sync [--verbose] [--then-node <script>]` : jumeau Rust du script Node de synchronisation des configurations MCP (Codex, Antigravity, skills, fichier de règles), qui reste l'oracle. Zéro crate externe.
+- `rs/crates/switchboard-js/` : la sémantique JavaScript dont la synchro a besoin, telle que V8 l'a (JSON, ordre des clés, `String(v)`, `trimEnd`, motifs `$`).
+- `rs/crates/switchboard-sync/` : décisions pures (fusion et dédoublonnage, bloc TOML Codex, JSON Antigravity, remplacement du bloc, clés dupliquées).
+- `rs/crates/switchboard-sync-io/` : coquille d'entrées-sorties, étapes dans l'ordre de l'oracle.
+- `rs/crates/switchboard/` : le binaire, qui ne fait qu'aiguiller ; `tests/sync_differential.rs` le confronte à l'oracle sur les vraies configurations et sur des cas limites.
+- `sync-texts.json` : chemins et textes de la synchro (données, jamais dans le code).
+- `forge.conf`, `forge-linux.conf` : réglages de compilation (Windows, Linux).
 
 ## Configuration
 `package.json`, `vitest.config.js`, `vitest.pure.config.js` (suites pures pour la mutation), `stryker.conf.json` (mutation des modules purs, seuil 100), `.github/workflows/ci.yml` (appelle `npm run ci` sur Linux, Windows et macOS), `.gitattributes` (LF partout).

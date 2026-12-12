@@ -1,0 +1,15 @@
+[package]
+name = "switchboard"
+description = "The ONE binary: `switchboard sync [--verbose] [--then-node <script>]`."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "switchboard"
+path = "src/main.rs"
+doctest = false
+
+[dependencies]
+switchboard-sync-io.workspace = true
