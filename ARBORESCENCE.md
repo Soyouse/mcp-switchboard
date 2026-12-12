@@ -47,7 +47,7 @@ Une ligne par fichier de code. `tests/gates.test.js` rougit si un fichier de `sr
 - `rs/crates/switchboard-js/` : la sémantique JavaScript dont la synchro a besoin, telle que V8 l'a (JSON, ordre des clés, `String(v)`, `trimEnd`, motifs `$`).
 - `rs/crates/switchboard-sync/` : décisions pures (fusion et dédoublonnage, bloc TOML Codex, JSON Antigravity, remplacement du bloc, clés dupliquées).
 - `rs/crates/switchboard-sync-io/` : coquille d'entrées-sorties, étapes dans l'ordre de l'oracle.
-- `rs/crates/switchboard/` : le binaire, qui ne fait qu'aiguiller ; `tests/sync_differential.rs` le confronte à l'oracle sur les vraies configurations et sur des cas limites.
+- `rs/crates/switchboard/` : le binaire, qui ne fait qu'aiguiller ; `rs/crates/switchboard/tests/sync_differential.rs` le confronte à l'oracle sur les vraies configurations et sur des cas limites.
 - `sync-texts.json` : chemins et textes de la synchro (données, jamais dans le code).
 - `forge.conf`, `forge-linux.conf` : réglages de compilation (Windows, Linux).
 
