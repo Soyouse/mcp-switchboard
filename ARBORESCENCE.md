@@ -34,7 +34,10 @@ Une ligne par fichier de code. `tests/gates.test.js` rougit si un fichier de `sr
 - `.githooks/pre-push` : suite complète.
 
 ## Tests
-- `tests/standard.test.js` : bout en bout contre de vrais processus.
+- `tests/standard.test.js` : bout en bout contre de vrais processus, les fenêtres.
+- `tests/standard-fin.test.js` : bout en bout, les fins (fermeture, disparition, plantage, lancement impossible).
+- `tests/standard-porte.test.js` : bout en bout, la porte (jeton, origine, variables, commandes du service, adresse).
+- `tests/fixtures/banc-standard.js` : le banc partagé par ces trois fichiers, que vitest joue en parallèle.
 - `tests/fixtures/faux-serveur.js` : serveur MCP stdio minimal pour les tests.
 - `tests/session-pure.test.js` : décision des sessions.
 - `tests/bascule-pure.test.js` : plans de bascule et de retour.
