@@ -3,6 +3,7 @@ name = "switchboard-sync"
 description = "The sync's pure decisions: merged and deduplicated servers, the Codex TOML block, the Antigravity JSON, the marker replacement, the duplicate-key check."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish = false
 

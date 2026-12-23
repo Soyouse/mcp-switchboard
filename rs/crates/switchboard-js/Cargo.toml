@@ -3,6 +3,7 @@ name = "switchboard-js"
 description = "The few JavaScript semantics the sync needs, exactly as V8 has them: JSON.parse, JSON.stringify, String(v), own-key order, trimEnd, replace patterns."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish = false
 

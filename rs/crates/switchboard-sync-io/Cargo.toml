@@ -3,6 +3,7 @@ name = "switchboard-sync-io"
 description = "The sync's I/O shell: reads the two Claude Code configurations, writes the Codex section, the Antigravity file, the skills and the agents file."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish = false
 

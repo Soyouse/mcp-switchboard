@@ -3,6 +3,7 @@ name = "switchboard"
 description = "The ONE binary: `switchboard sync [--verbose] [--then-node <script>]`."
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish = false
 
