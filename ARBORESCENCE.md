@@ -26,7 +26,6 @@ One line per code file. `tests/gates.test.js` goes red when a file of `src/`, `b
 - `tools/fuite-pure.js`: pure decision of the leak judge (generic patterns, allowed exceptions, personal list).
 - `tools/fuite-gate.mjs`: leak judge over the tracked and staged files, and over a commit message (`--message`).
 - `tools/ci-clean-clone.mjs`: replays `npm run ci` on a fresh clone (detached worktree, `npm ci` inside).
-- `tools/build-linux.sh`: forge runner of the Linux binary (`forge --conf forge-linux.conf build --release -q`), target in memory, copied to `release/switchboard`.
 
 ## Git hooks (turned on by `npm install`, `prepare` script)
 - `.githooks/pre-commit`: leak judge over the files, then further gates (`stack`, when installed).
@@ -52,7 +51,7 @@ One line per code file. `tests/gates.test.js` goes red when a file of `src/`, `b
 - `rs/crates/switchboard-sync-io/`: input and output shell, steps in the oracle's order.
 - `rs/crates/switchboard/`: the binary, which only dispatches; `rs/crates/switchboard/tests/sync_differential.rs` compares it with the oracle on the real configurations and on edge cases.
 - `sync-texts.json`: paths and texts of the sync (data, never in the code).
-- `forge.conf`, `forge-linux.conf`: build settings (Windows, Linux).
+- `forge.conf`: build settings. Linux binary: `forge --linux build --release -q`, then `forge --linux --install switchboard release`.
 
 ## Configuration
 `package.json`, `vitest.config.js`, `vitest.pure.config.js` (pure suites for the mutation), `stryker.conf.json` (mutation of the pure modules, threshold 100), `.github/workflows/ci.yml` (calls `npm run ci` on Linux, Windows and macOS), `.gitattributes` (LF everywhere), `stack.conf` and `.assay-gates` (which gates apply, and their typed exceptions).
