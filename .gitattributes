@@ -1,3 +1,7 @@
 # Fins de ligne LF partout : un hook sh ou un shebang en CRLF casse sous Linux/macOS (`node\r` introuvable).
 * text=auto eol=lf
 *.vbs text eol=crlf
+.githooks/* text eol=lf
+*.rs text eol=lf
+*.md text eol=lf
+*.toml text eol=lf

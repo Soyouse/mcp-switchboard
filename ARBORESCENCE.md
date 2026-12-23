@@ -1,58 +1,58 @@
-# Arborescence
+# File catalogue
 
-Une ligne par fichier de code. `tests/gates.test.js` rougit si un fichier de `src/`, `bin/`, `tools/`, `tests/` ou `.githooks/` manque ici, ou si une ligne cite un fichier disparu.
+One line per code file. `tests/gates.test.js` goes red when a file of `src/`, `bin/`, `tools/`, `tests/` or `.githooks/` is missing here, or when a line names a file that is gone.
 
 ## Service
-- `src/main.js` : entrée du service. Lit la config (refus nommé si invalide), le jeton, écoute, relit la config à chaud, s'arrête proprement.
-- `src/serveur.js` : HTTP Streamable (SDK officiel), contrôle d'hôte et de jeton, fin de session par inactivité, routes `/sante`, `/relire`, `/arreter`.
-- `src/session.js` : une fenêtre et son serveur. Souvenir du handshake, file d'attente pendant l'allumage, rejeu, confrontation avec la liste vivante.
-- `src/session-pure.js` : décision pure, que faire de chaque message (serveur froid ou chaud).
-- `src/enfant.js` : lancement et arrêt de l'arbre de processus, résolution des exécutables Windows sans shell.
-- `src/souvenir.js` : écriture atomique du souvenir sur disque.
-- `src/souvenir-pure.js` : décision pure du souvenir (clé, plafond).
-- `src/config-pure.js` : validation de la config, adresses admises, développement `${VAR}` et `${VAR:-défaut}`.
-- `src/bascule-pure.js` : plan de bascule d'une entrée stdio vers le standard, et son inverse exact.
-- `src/service-pure.js` : fichier de service par OS (tâche Windows, LaunchAgent macOS, unité systemd Linux).
-- `src/verification.js` : preuve que le standard expose les mêmes outils que le lancement direct.
-- `src/paths.js` : seul module qui connaît les emplacements propres à chaque OS.
-- `src/journal.js` : journal borné.
+- `src/main.js`: entry of the service. Reads the configuration (named refusal when invalid) and the token, listens, reads the configuration again while running, stops cleanly.
+- `src/serveur.js`: Streamable HTTP (official SDK), host and token checks, end of a session by inactivity, routes `/sante`, `/relire`, `/arreter`.
+- `src/session.js`: one window and its server. Memory of the handshake, queue while the server starts, replay, comparison with the live list.
+- `src/session-pure.js`: pure decision, what to do with each message (server cold or warm).
+- `src/enfant.js`: start and stop of the process tree, Windows executables found without a shell.
+- `src/souvenir.js`: atomic write of the memory to disk.
+- `src/souvenir-pure.js`: pure decision of the memory (key, cap).
+- `src/config-pure.js`: check of the configuration, allowed addresses, `${VAR}` and `${VAR:-default}` expanded.
+- `src/bascule-pure.js`: plan that moves a stdio entry to the switchboard, and its exact inverse.
+- `src/service-pure.js`: service file of each OS (Windows task, macOS LaunchAgent, Linux systemd unit).
+- `src/verification.js`: proof that the switchboard exposes the same tools as a direct start.
+- `src/paths.js`: the only module that knows the locations proper to each OS.
+- `src/journal.js`: bounded log.
 
-## Commandes
-- `bin/mcp-switchboard.js` : `installer`, `basculer`, `revenir`, `etat`, `poser-aide`.
-- `bin/entete-jeton.js` : `headersHelper` de Claude Code, jeton lu dans le fichier du standard (aucune variable).
-- `bin/sans-fenetre.vbs` : lanceur Windows sans fenêtre, propage le code de sortie.
+## Commands
+- `bin/mcp-switchboard.js`: `installer`, `basculer`, `revenir`, `etat`, `poser-aide`.
+- `bin/entete-jeton.js`: Claude Code's `headersHelper`, the token read from the switchboard's own file (no variable).
+- `bin/sans-fenetre.vbs`: Windows launcher without a window, passes the exit code on.
 
-## Outils du dépôt
-- `tools/fuite-pure.js` : décision pure du juge anti-fuite (motifs génériques, exceptions admises, liste personnelle).
-- `tools/fuite-gate.mjs` : juge anti-fuite sur les fichiers suivis et indexés, et sur un message de commit (`--message`).
-- `tools/ci-clean-clone.mjs` : rejoue `npm run ci` sur un clone vierge (worktree détaché, `npm ci` dedans).
-- `tools/build-linux.sh` : lanceur forge du binaire Linux (`forge --conf forge-linux.conf build --release -q`), cible en mémoire, copie vers `release/switchboard`.
+## Repository tools
+- `tools/fuite-pure.js`: pure decision of the leak judge (generic patterns, allowed exceptions, personal list).
+- `tools/fuite-gate.mjs`: leak judge over the tracked and staged files, and over a commit message (`--message`).
+- `tools/ci-clean-clone.mjs`: replays `npm run ci` on a fresh clone (detached worktree, `npm ci` inside).
+- `tools/build-linux.sh`: forge runner of the Linux binary (`forge --conf forge-linux.conf build --release -q`), target in memory, copied to `release/switchboard`.
 
-## Hooks git (activés par `npm install`, script `prepare`)
-- `.githooks/pre-commit` : juge anti-fuite sur les fichiers.
-- `.githooks/commit-msg` : juge anti-fuite sur le message.
-- `.githooks/pre-push` : suite complète.
+## Git hooks (turned on by `npm install`, `prepare` script)
+- `.githooks/pre-commit`: leak judge over the files, then further gates (`stack`, when installed).
+- `.githooks/commit-msg`: leak judge over the message, then the message rules (`stack`, when installed).
+- `.githooks/pre-push`: the whole suite.
 
 ## Tests
-- `tests/standard.test.js` : bout en bout contre de vrais processus, les fenêtres.
-- `tests/standard-fin.test.js` : bout en bout, les fins (fermeture, disparition, plantage, lancement impossible).
-- `tests/standard-porte.test.js` : bout en bout, la porte (jeton, origine, variables, commandes du service, adresse).
-- `tests/fixtures/banc-standard.js` : le banc partagé par ces trois fichiers, que vitest joue en parallèle.
-- `tests/fixtures/faux-serveur.js` : serveur MCP stdio minimal pour les tests.
-- `tests/session-pure.test.js` : décision des sessions.
-- `tests/bascule-pure.test.js` : plans de bascule et de retour.
-- `tests/souvenir-config-pure.test.js` : souvenir, config, chemins, service.
-- `tests/fuite-pure.test.js` : décision du juge anti-fuite.
-- `tests/gates.test.js` : juges du dépôt (fuite, CI = une commande locale, arborescence, hooks, sources non instrumentées).
+- `tests/standard.test.js`: end to end against real processes, the windows.
+- `tests/standard-fin.test.js`: end to end, the endings (closed, gone, crashed, impossible to start).
+- `tests/standard-porte.test.js`: end to end, the door (token, origin, variables, service commands, address).
+- `tests/fixtures/banc-standard.js`: the bench shared by these three files, which vitest runs in parallel.
+- `tests/fixtures/faux-serveur.js`: minimal stdio MCP server for the tests.
+- `tests/session-pure.test.js`: decision of the sessions.
+- `tests/bascule-pure.test.js`: plans to move an entry and to move it back.
+- `tests/souvenir-config-pure.test.js`: memory, configuration, paths, service.
+- `tests/fuite-pure.test.js`: decision of the leak judge.
+- `tests/gates.test.js`: judges of the repository (leaks, CI = one local command, catalogue, hooks, sources not instrumented).
 
-## Côté Rust (`rs/`, compilé par `forge`, binaire `release/switchboard`)
-`switchboard sync [--verbose] [--then-node <script>]` : jumeau Rust du script Node de synchronisation des configurations MCP (Codex, Antigravity, skills, fichier de règles), qui reste l'oracle. Zéro crate externe.
-- `rs/crates/switchboard-js/` : la sémantique JavaScript dont la synchro a besoin, telle que V8 l'a (JSON, ordre des clés, `String(v)`, `trimEnd`, motifs `$`).
-- `rs/crates/switchboard-sync/` : décisions pures (fusion et dédoublonnage, bloc TOML Codex, JSON Antigravity, remplacement du bloc, clés dupliquées).
-- `rs/crates/switchboard-sync-io/` : coquille d'entrées-sorties, étapes dans l'ordre de l'oracle.
-- `rs/crates/switchboard/` : le binaire, qui ne fait qu'aiguiller ; `rs/crates/switchboard/tests/sync_differential.rs` le confronte à l'oracle sur les vraies configurations et sur des cas limites.
-- `sync-texts.json` : chemins et textes de la synchro (données, jamais dans le code).
-- `forge.conf`, `forge-linux.conf` : réglages de compilation (Windows, Linux).
+## Rust side (`rs/`, built by `forge`, binary `release/switchboard`)
+`switchboard sync [--verbose] [--then-node <script>]`: Rust twin of the Node script that syncs the MCP configurations (Codex, Antigravity, skills, rules file), which stays the oracle. No external crate.
+- `rs/crates/switchboard-js/`: the JavaScript semantics the sync needs, as V8 has them (JSON, key order, `String(v)`, `trimEnd`, `$` patterns).
+- `rs/crates/switchboard-sync/`: pure decisions (merge and duplicates, Codex TOML block, Antigravity JSON, replacement of the block, duplicate keys).
+- `rs/crates/switchboard-sync-io/`: input and output shell, steps in the oracle's order.
+- `rs/crates/switchboard/`: the binary, which only dispatches; `rs/crates/switchboard/tests/sync_differential.rs` compares it with the oracle on the real configurations and on edge cases.
+- `sync-texts.json`: paths and texts of the sync (data, never in the code).
+- `forge.conf`, `forge-linux.conf`: build settings (Windows, Linux).
 
 ## Configuration
-`package.json`, `vitest.config.js`, `vitest.pure.config.js` (suites pures pour la mutation), `stryker.conf.json` (mutation des modules purs, seuil 100), `.github/workflows/ci.yml` (appelle `npm run ci` sur Linux, Windows et macOS), `.gitattributes` (LF partout).
+`package.json`, `vitest.config.js`, `vitest.pure.config.js` (pure suites for the mutation), `stryker.conf.json` (mutation of the pure modules, threshold 100), `.github/workflows/ci.yml` (calls `npm run ci` on Linux, Windows and macOS), `.gitattributes` (LF everywhere), `stack.conf` and `.assay-gates` (which gates apply, and their typed exceptions).

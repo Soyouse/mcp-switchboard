@@ -57,7 +57,7 @@ export function lancerEnfant(brut, o) {
   }
   const child = spawn(commande, def.args, {
     // ⚠️ Sans `cwd` declare : le dossier PERSONNEL, jamais celui du standard (une tache planifiee demarre
-    // dans C:\Windows\System32 : un serveur qui ecrirait en relatif y echouerait, ou pire y reussirait).
+    // dans System32 : un serveur qui ecrirait en relatif y echouerait, ou pire y reussirait).
     cwd: def.cwd || os.homedir(),
     env: { ...process.env, ...def.env },
     stdio: ['pipe', 'pipe', 'pipe'],

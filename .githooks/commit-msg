@@ -1,3 +1,4 @@
 #!/bin/sh
 # Le message de commit part aussi en public : meme juge que les fichiers.
-exec node tools/fuite-gate.mjs --message "$1"
+node tools/fuite-gate.mjs --message "$1" || exit 1
+stack hook commit-msg "$1" || ! command -v stack >/dev/null || { echo "commit-msg REFUSED by the stack (read above)" >&2; exit 1; }

@@ -1,3 +1,4 @@
 #!/bin/sh
 # Depot PUBLIC : une fuite est irreversible. Seul hook BLOQUANT avec commit-msg (le dommage evite ne se rattrape pas).
-exec node tools/fuite-gate.mjs
+node tools/fuite-gate.mjs || exit 1
+stack hook pre-commit || ! command -v stack >/dev/null || { echo "pre-commit REFUSED by the stack (read above)" >&2; exit 1; }

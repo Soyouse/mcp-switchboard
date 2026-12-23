@@ -23,3 +23,7 @@ debug = "line-tables-only"
 # Started at every session start of every harness: the release binary is what gets wired.
 [profile.release]
 panic = "unwind"
+
+# Every third-party library optimised in development, our crates stay a fast debug build (stack).
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,7 +1,7 @@
-# CI = UNE commande locale (`npm run ci`) ; ce fichier ne porte AUCUNE logique, il l'appelle sur les 3 OS.
-# GitHub est un BONUS (preuve cross-OS) : tout se rejoue en local a l'identique.
-# Depot PUBLIC : minutes illimitees, donc les 3 OS a CHAQUE push et AUCUN filtre `paths:` (un filtre
-#    eteindrait les juges a portee depot de tests/gates.test.js exactement quand ils servent).
+# The CI is ONE local command (`npm run ci`): this file carries NO logic, it calls it on the 3 systems.
+# GitHub is a bonus (cross-system proof): everything replays locally, identical.
+# PUBLIC repository: unlimited minutes, so the 3 systems at EVERY push and NO `paths:` filter (a filter would turn
+#    off the repository-wide judges of tests/gates.test.js exactly when they serve).
 name: ci
 on:
   push:
@@ -18,8 +18,8 @@ jobs:
       group: ci-${{ github.ref }}-${{ matrix.os }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 — épinglé 2026-10-17
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5 — épinglé 2026-10-17
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5, pinned 2026-10-17
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5, pinned 2026-10-17
         with:
           node-version: 22
           cache: npm

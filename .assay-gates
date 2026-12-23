@@ -1,0 +1,14 @@
+english rs/crates/switchboard-js/src/tests.rs fixture accented text the JavaScript twin quotes, compared byte for byte
+english rs/crates/switchboard-sync-io/src/tests.rs oracle the exact French output of the Node script this port must reproduce
+english rs/crates/switchboard-sync/src/tests.rs oracle the exact French marker of the Node script this port must reproduce
+english rs/crates/switchboard/tests/sync_differential.rs oracle texts compared with the Node script on the same input
+english sync-texts.json oracle the texts of the Node script, reproduced byte for byte by the port
+machine-path rs/crates/switchboard-sync/src/tests.rs fixture invented Windows paths, to test how they are escaped
+machine-path rs/crates/switchboard/tests/sync_differential.rs fixture an invented Windows path with quotes, to test its escaping
+machine-path tests/bascule-pure.test.js fixture invented paths of the entries moved and moved back
+machine-path tests/fuite-pure.test.js fixture invented personal folders the leak judge must refuse
+machine-path tests/souvenir-config-pure.test.js fixture invented folders of each system, to test the locations and the service files
+fleet-ip tests/souvenir-config-pure.test.js fixture an address of that private range, which the configuration must refuse
+machine-path tools/fuite-pure.js covered the patterns the leak judge searches for
+email tools/fuite-pure.js covered the pattern the leak judge searches for
+fleet-ip tools/fuite-pure.js covered the pattern the leak judge searches for
